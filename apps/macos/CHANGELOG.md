@@ -2,7 +2,7 @@
 
 What changed for you in each version. Short and for users: no internal details, no links to decisions or code.
 
-## Unreleased
+## 1.5.0 – 2026-12-02
 
 ### New
 - **Video export:** export a session as one video file with the screen, your microphone and the system audio. Select the range, for example from minute 25 to the end, also from the transcript. You can crop the video to a part of the screen. Session detail → Export video….
