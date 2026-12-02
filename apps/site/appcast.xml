@@ -7,6 +7,29 @@
     <description>Updates of Minutes</description>
     <language>en</language>
     <item>
+      <title>Minutes 1.5.0</title>
+      <pubDate>Wed, 02 Dec 2026 21:13:35 GMT</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/softverse-space/minutes/releases/tag/v1.5.0</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[
+<h3>New</h3>
+<ul>
+<li><strong>Video export:</strong> export a session as one video file with the screen, your microphone and the system audio. Select the range, for example from minute 25 to the end, also from the transcript. You can crop the video to a part of the screen. Session detail → Export video….</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Session detail:</strong> the transcript is on top, then your summaries, the form for a new summary and the recording.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Session detail:</strong> when you open a session from the list, it shows its running transcription or summary. Before, it showed "Not done yet" while the transcription ran.</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://github.com/softverse-space/minutes/releases/download/v1.5.0/Minutes-1.5.0.dmg" length="6822900" type="application/x-apple-diskimage" sparkle:edSignature="S1ghzEzYbME8G53reGVeih9e9B++X8kSergQPBt8DThakPNvnuH7KcdEAR/TYqqRl9AMN5sHxLSuwQM/EZtdAA=="/>
+    </item>
+    <item>
       <title>Minutes 1.4.0</title>
       <pubDate>Tue, 24 Nov 2026 21:03:09 GMT</pubDate>
       <sparkle:version>6</sparkle:version>
