@@ -14,6 +14,7 @@ Follow every step in sequence. Do not skip a check. Decisions: ADR-0011, ADR-002
 - `main` is protected. Every change goes through a pull request. The user merges it.
 - Releases are local on the author's Mac (ADR-0031). There is no CI release.
 - All repository text is in English. The website changes in English and Slovak.
+- **Every release updates the content of `README.md` and the website, not only the version number.** Each new or changed user-visible feature in the CHANGELOG section gets its text (and a screenshot when it has UI) on the website in English and Slovak and in `README.md`. A "Publish X.Y.Z" PR without this is not complete.
 - Run commands from the repository root unless a step says otherwise.
 
 ## Step 0 – Preconditions
@@ -88,13 +89,18 @@ Do not change the website or the README version yet. The website must not name a
 1. `git switch -c release/publish-X.Y.Z` (keep the appcast change).
 2. `apps/macos/scripts/sync-site-version.sh` – changes the version in `apps/site/index.html` (English and Slovak) and in `README.md`: hero, download button, install step, closing section, footer, badge.
 3. Read the list of remaining old version numbers that the script prints. Change a place only if it names the current version. Sentences about history ("From version 1.1.0, …") stay.
-4. Check the website for other texts that the release makes wrong: new features in the guide, FAQ, screenshots, requirements. Change every text in English and in the Slovak `SK` dictionary.
-   When the UI changed, make the screenshots again with `apps/macos/scripts/site-screenshots.sh` (see `apps/macos/README.md`) and check every image.
-5. Commit `apps/site/appcast.xml`, `apps/site/index.html`, `README.md`. Push, `gh pr create`, link the PR. Ask the user to merge it. The appcast and the website go public together.
+4. Update the content for the release. Go through each line of the CHANGELOG section of X.Y.Z:
+   - **New feature:** add a section or paragraph on the website (`apps/site/index.html`, English text and the Slovak `SK` dictionary) and in `README.md` ("How it works"). Add a screenshot when the feature has UI.
+   - **Changed behavior:** find each text that describes the old behavior (guide, FAQ, image `alt` texts, requirements) on the website and in `README.md`, and change it.
+   - Make the screenshots again with `apps/macos/scripts/site-screenshots.sh` (see `apps/macos/README.md`) after `set-version.sh`, so that Settings → About shows X.Y.Z. Rebuild the Debug app first.
+   - While the script runs, the user must not type or move the mouse: Minutes is in front and gets the keys.
+   - Look at every image: no real meetings, the windows are active (not gray), lists show their content, text fields contain only the expected text.
+   - Also check the images at the top of `README.md`: they use the same files.
+5. Commit `apps/site/appcast.xml`, `apps/site/index.html`, `README.md` and `apps/site/images`. Push, `gh pr create`, link the PR. Ask the user to merge it. The appcast and the website go public together.
 
 ## Step 6 – Checks after publication
 
-1. `gh run list --workflow pages.yml -L 1` – the Pages deployment succeeded.
+1. `gh run list --workflow pages.yml -L 1` – the Pages deployment succeeded. If `deploy-pages` fails with "No artifacts named github-pages", it is a GitHub error: run `gh run rerun <id>`.
 2. `curl -s https://softverse-space.github.io/minutes/appcast.xml` contains `<sparkle:shortVersionString>X.Y.Z</sparkle:shortVersionString>`.
 3. `curl -s https://softverse-space.github.io/minutes/ | grep -c "X.Y.Z"` – the website shows the new version.
 4. `curl -sIL -o /dev/null -w "%{http_code}\n" https://github.com/softverse-space/minutes/releases/download/vX.Y.Z/Minutes-X.Y.Z.dmg` gives 200.
@@ -111,6 +117,7 @@ Do not change the website or the README version yet. The website must not name a
 - [ ] GitHub release vX.Y.Z with `.dmg` and `.sha256`, digest matches
 - [ ] Appcast item valid, EdDSA signature valid
 - [ ] Website and README show X.Y.Z (EN and SK)
+- [ ] Website (EN and SK) and README describe every new and changed feature, screenshots checked
 - [ ] PR "Publish X.Y.Z" merged, Pages deployed
 - [ ] Live appcast and website show X.Y.Z, download gives 200
 - [ ] Update tested from the previous version, permissions kept
