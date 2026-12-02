@@ -3,6 +3,7 @@ import SwiftUI
 
 struct SessionView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openWindow) private var openWindow
     let session: SessionFolder
 
     @State private var pending: SessionAction?
@@ -36,14 +37,16 @@ struct SessionView: View {
                         EmptyView()
                     }
 
-                    // The result comes first: when summaries exist, they are above the form.
+                    // The order follows the work (ADR-0039): transcript, its summaries, a new summary, the recording.
+                    TranscriptCard(item: item)
                     if item.hasOutputs {
                         OutputsCard(item: item)
                     }
-
-                    TranscriptCard(item: item)
                     SummaryCard(item: item, isExpanded: summaryFormOpen(item)) {
                         setSummaryForm(!showsSummaryForm)
+                    }
+                    if canExport(item) {
+                        RecordingCard(item: item, open: openExport)
                     }
                 }
             }
@@ -118,6 +121,8 @@ struct SessionView: View {
                     Button("Show in Finder", systemImage: "magnifyingglass") { model.reveal(session.url) }
                     Button("Merge with previous session…", systemImage: "arrow.triangle.merge") { pending = .merge }
                         .disabled(model.mergeProblem(item) != nil)
+                    Button("Export video…", systemImage: "film") { openExport() }
+                        .disabled(!canExport(item))
                     Divider()
                     Button("Free up space (\(FileStorage.format(item.mediaSize)))",
                            systemImage: "externaldrive.badge.minus") { pending = .cleanUp }
@@ -167,6 +172,18 @@ struct SessionView: View {
                 .labelStyle(CompactLabelStyle())
             }
         }
+    }
+
+    /// The session has video or audio on the disk and no recording runs into it.
+    private func canExport(_ item: SessionItem) -> Bool {
+        guard let metadata = item.metadata, metadata.mediaRemovedAt == nil, metadata.endedAt != nil else { return false }
+        return item.hasSourceMedia && model.operation(for: session) != .recording
+    }
+
+    /// Opens the export window (ADR-0038). The window plays the recording, so the popover closes.
+    private func openExport() {
+        openWindow(id: VideoExportWindow.id, value: session.url)
+        VideoExportWindow.bringToFront()
     }
 
     private var continueButton: some View {
@@ -267,6 +284,35 @@ private struct TranscriptCard: View {
                             .disabled(!(item.metadata?.hasAudioTracks ?? false) || mediaRemoved || model.isBusy(session))
                     }
                 }
+            }
+        }
+    }
+}
+
+// MARK: - Recording
+
+/// The recording with its length and the video export (ADR-0038).
+private struct RecordingCard: View {
+    let item: SessionItem
+    let open: () -> Void
+
+    private var hasVideo: Bool {
+        guard let metadata = item.metadata else { return false }
+        return metadata.hasParts ? metadata.parts.contains { $0.video != nil } : metadata.video != nil
+    }
+
+    var body: some View {
+        Card {
+            HStack(spacing: 10) {
+                StepTitle(title: hasVideo ? "Screen recording" : "Audio recording",
+                          subtitle: item.metadata?.duration.map { SessionFormat.duration($0) }) {
+                    Image(systemName: hasVideo ? "film" : "waveform").foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button(action: open) {
+                    Label(hasVideo ? "Export video…" : "Export audio…", systemImage: "square.and.arrow.up")
+                }
+                .help("Export the whole session or a part of it as one file with all audio")
             }
         }
     }

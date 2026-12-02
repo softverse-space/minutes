@@ -287,7 +287,11 @@ public struct SessionFolder: Sendable, Hashable, Identifiable {
     public let url: URL
     public var id: URL { url }
 
-    public init(url: URL) { self.url = url }
+    /// Normalizes the URL. A directory listing gives `…/session/` and code that builds the path gives `…/session`.
+    /// These URLs are not equal, so the job states that the app keys by URL must get one form.
+    public init(url: URL) {
+        self.url = URL(filePath: url.standardizedFileURL.path(percentEncoded: false), directoryHint: .notDirectory)
+    }
 
     public var name: String { url.lastPathComponent }
     public var metadataURL: URL { url.appending(path: "session.json") }

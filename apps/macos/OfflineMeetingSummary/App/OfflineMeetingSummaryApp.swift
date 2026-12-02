@@ -1,4 +1,5 @@
 import AppKit
+import OMSCore
 import SwiftUI
 
 /// Stops a running recording correctly before the app quits, also for a restart, a shut down or a
@@ -80,6 +81,16 @@ struct OfflineMeetingSummaryApp: App {
                 .environment(model)
         }
         .windowResizability(.contentSize)
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
+
+        // Export of a session as a video file (ADR-0038). One window per session folder.
+        WindowGroup("Export video", id: VideoExportWindow.id, for: URL.self) { $url in
+            if let url {
+                VideoExportView(session: SessionFolder(url: url))
+                    .environment(model)
+            }
+        }
         .defaultLaunchBehavior(.suppressed)
         .restorationBehavior(.disabled)
     }

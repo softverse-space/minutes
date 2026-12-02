@@ -1138,6 +1138,20 @@ final class AppModel {
         !operations.isIdle(session.url)
     }
 
+    /// The operation that uses the session now, or `nil`.
+    func operation(for session: SessionFolder) -> SessionOperation? {
+        operations.operation(for: session.url)
+    }
+
+    /// Reserves the session for a video export (ADR-0038). Returns `false` when another job uses it.
+    func beginExport(_ session: SessionFolder) -> Bool {
+        operations.begin(.export, for: session.url)
+    }
+
+    func endExport(_ session: SessionFolder) {
+        operations.end(.export, for: session.url)
+    }
+
     /// Moves the whole session folder to the Trash.
     func deleteSession(_ session: SessionFolder) {
         guard !isBusy(session) else { return }

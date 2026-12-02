@@ -1,6 +1,6 @@
 # ADR-0036: Session detail with the result first, and shared popover styles
 
-- **Status:** Proposed
+- **Status:** Proposed. The order of the cards is amended by [ADR-0039](0039-session-detail-card-order.md)
 - **Date:** 2026-11-22
 - **Decided by:** Henrich Neuschl
 

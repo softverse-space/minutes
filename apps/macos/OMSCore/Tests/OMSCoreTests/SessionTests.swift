@@ -45,6 +45,18 @@ struct SessionFolderTests {
         #expect(folder.transcriptURL("srt").lastPathComponent == "2026-11-13_10-30-00_transcript.srt")
     }
 
+    /// The app keys job states by the session URL. A session from the list must find the job of the recorded session.
+    @Test func listedSessionEqualsTheBuiltSession() throws {
+        let root = try TemporaryDirectory()
+        let folder = SessionFolder(url: root.url.appending(path: "2026-11-13_10-30-00"))
+        try folder.createDirectories()
+        try folder.save(SessionMetadata(startedAt: Date(timeIntervalSince1970: 0)))
+        let listed = try #require(SessionLibrary.list(in: root.url).first)
+        #expect(listed == folder)
+        #expect(listed.url == folder.url)
+        #expect(SessionFolder(url: root.url.appending(path: "2026-11-13_10-30-00/")) == folder)
+    }
+
     @Test func updateKeepsChangesSavedByOthers() throws {
         let root = try TemporaryDirectory()
         let folder = SessionFolder(url: root.url.appending(path: "s"))

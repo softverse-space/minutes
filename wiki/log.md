@@ -310,3 +310,11 @@
 - Changed: the import shows the percent done, also for ffmpeg files.
 - Fixed: a cancelled transcription no longer shows "The transcript contains no speech".
 - Version 1.4.0, build 6. Update through Sparkle from 1.3.1.
+
+## [2026-12-02] update | Video export
+- Source: request from the user: export a session as one video with all audio, also only a range (for example from minute 25 to the end).
+- ADR: new 0038 (proposed).
+- Changed: pages/ui.md (Video export), pages/architecture.md (`VideoExport`, `VideoExporter`).
+- Later the same day: the export window uses `AVPlayerView` (SwiftUI `VideoPlayer` crashed the app), a Screen recording card in the session detail, and a crop of the picture.
+- Later: a new design of the export window (cards Range, Picture and Sound, a transcript sidebar, a bottom bar) and a new order of the cards in the session detail. ADR: new 0039 (proposed), amends 0036.
+- Later: the website screenshot script also shows the export window, with a video of an invented task board (no real recording).
