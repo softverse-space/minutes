@@ -117,6 +117,16 @@ export_window() { # <file> <lang>
   ax "click button 1 of $win"; sleep 1
 }
 
+# A click on the empty middle of the popover footer makes the popover the key window.
+# Without it, the popover can look inactive: gray material, gray buttons.
+focus_popover() {
+  activate; sleep 0.5
+  local f=(${(s:, :)$(osascript -e 'tell application "System Events" to tell process "Minutes" to get {position, size} of window 1' 2>/dev/null)})
+  (( ${#f} == 4 )) || return 0
+  $work/mouse click $(( f[1] + f[3] / 2 )) $(( f[2] + f[4] - 24 )); sleep 0.5
+  $work/mouse move $(( f[1] + f[3] + 300 )) $(( f[2] + 40 )); sleep 0.5
+}
+
 shoot() { # <lang>
   local lang=$1 suffix=""; [[ $lang == sk ]] && suffix="-sk"
   echo "$lang"
@@ -128,13 +138,19 @@ shoot() { # <lang>
   sleep 2
   for t in 1 2 3 4 5; do ax 'click menu bar item 1 of menu bar 2'; sleep 2; ax 'get window 1' && break; done
   ax 'click radio button 1 of radio group 1 of group 1 of window 1'
+  focus_popover
   grab $images/popover-new-session$suffix.png 101
   ax 'click radio button 2 of radio group 1 of group 1 of window 1'
+  # Wait until the list shows the sessions. Else the image shows an empty list.
+  for i in {1..20}; do ax 'get button 3 of UI element 1 of scroll area 1 of group 1 of window 1' && break; sleep 1; done
+  sleep 1
+  focus_popover
   grab $images/popover-sessions$suffix.png 101
   # The third session is "sprint planning" with two summaries. Open it and the summary form.
   # The cards: Transcript, Outputs, Summary, Screen recording. The second to last button opens the summary form.
   ax 'perform action "AXPress" of button 3 of UI element 1 of scroll area 1 of group 1 of window 1'; sleep 1.5
-  ax 'perform action "AXPress" of button -2 of scroll area 1 of group 1 of window 1'
+  ax 'perform action "AXPress" of button -2 of scroll area 1 of group 1 of window 1'; sleep 1
+  focus_popover
   grab $images/popover-session$suffix.png 101
   # The last button is Export video… in the Screen recording card.
   export_window $images/export-video$suffix.png $lang
