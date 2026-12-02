@@ -41,3 +41,5 @@ Each decision is a separate file. [ADR-0001](0001-record-decisions-in-adr.md) gi
 | [0035](0035-settings-tabs-and-model-data-note.md) | Settings tabs and one data note for all models | Proposed |
 | [0036](0036-session-detail-result-first-and-shared-styles.md) | Session detail with the result first, and shared popover styles | Proposed |
 | [0037](0037-setup-guide-at-first-launch.md) | Setup guide at the first launch | Proposed |
+| [0038](0038-video-export-of-a-session.md) | Video export of a session | Proposed |
+| [0039](0039-session-detail-card-order.md) | Order of the cards in the session detail | Proposed |

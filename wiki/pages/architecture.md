@@ -1,6 +1,6 @@
 # Architecture
 
-Sources: requirements (kept locally), brief (kept locally) · Updated: 2026-11-18
+Sources: requirements (kept locally), brief (kept locally) · Updated: 2026-12-02
 
 Decisions: [ADR-0002](../../docs/adr/0002-native-macos-menu-bar-app.md), [ADR-0003](../../docs/adr/0003-screencapturekit-recording.md), [ADR-0004](../../docs/adr/0004-local-transcription-engine.md), [ADR-0005](../../docs/adr/0005-llm-processing-via-opencode.md), [ADR-0010](../../docs/adr/0010-data-boundary-internal-asr.md), [ADR-0012](../../docs/adr/0012-menu-bar-ui-and-settings.md), [ADR-0017](../../docs/adr/0017-model-choice-and-claude.md).
 
@@ -45,6 +45,7 @@ Decisions: [ADR-0002](../../docs/adr/0002-native-macos-menu-bar-app.md), [ADR-00
 | `AppDelegate` | Stops the recording correctly before the app quits |
 | `MediaImporter` | Copies or converts an imported file: `audio/import.m4a` and an optional video. AVFoundation, or ffmpeg for other formats ([ADR-0034](../../docs/adr/0034-import-existing-recordings.md)) |
 | `MediaImport` (OMSCore) | Folder name, hidden staging folder, metadata of an imported session, cleanup of unfinished imports |
+| `VideoExport` (OMSCore), `VideoExporter` | Video export: segments on the combined timeline, the place of each audio track, the AVFoundation composition and the export ([ADR-0038](../../docs/adr/0038-video-export-of-a-session.md)) |
 | `StatusItemMenu` | The menu of a right click on the menu bar icon ([ADR-0033](../../docs/adr/0033-menu-bar-icon-context-menu.md)) |
 | `UpdateController` | Sparkle updater: gentle reminders, postpones the restart while `AppModel.hasRunningWork` is `true`. Off without a feed URL and a public key ([ADR-0031](../../docs/adr/0031-app-updates-sparkle.md)) |
 | `ProjectLinks` (OMSCore) | Addresses of the repository, releases, user guide, appcast and the problem report URL |

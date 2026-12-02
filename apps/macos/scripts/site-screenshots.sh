@@ -1,11 +1,12 @@
 #!/bin/zsh
-# Website screenshots of the popover and Settings, in English and Slovak (apps/site/images).
+# Website screenshots of the popover, the video export window and Settings, in English and Slovak (apps/site/images).
 #
 # Usage: apps/macos/scripts/site-screenshots.sh [en|sk ...]
 #
 # - Build the Debug app first (apps/macos/README.md). It runs with -screenshotMode YES:
 #   no Screen Recording permission is necessary, the Screen switch is off (Audio only).
-# - The popover uses invented sample sessions from site_samples.py in a temporary folder.
+# - The popover uses invented sample sessions from site_samples.py in a temporary folder. The "sprint planning"
+#   session gets a video of an invented screen (site_demo_screen.swift) for the export window. ffmpeg is necessary.
 # - The Minutes icon must be visible in the menu bar. A menu bar manager must not hide it.
 # - Terminal needs Accessibility (System Events) and Screen Recording (screencapture).
 # - Look at every image before you commit it: no real meetings, names or internal addresses.
@@ -27,6 +28,31 @@ for w in list where (w["kCGWindowOwnerName"] as? String) == "Minutes" {
 }
 SWIFT
 swiftc -O $work/win.swift -o $work/win || exit 1
+
+# Mouse helper for the crop frame and the transcript: "drag x1 y1 x2 y2", "click x y" or "move x y" (global points).
+cat > $work/mouse.swift <<'SWIFT'
+import CoreGraphics
+import Foundation
+let mode = CommandLine.arguments[1]
+let a = CommandLine.arguments.dropFirst(2).compactMap(Double.init)
+func post(_ type: CGEventType, _ x: Double, _ y: Double) {
+    CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: CGPoint(x: x, y: y), mouseButton: .left)!
+        .post(tap: .cghidEventTap)
+    usleep(30_000)
+}
+switch mode {
+case "move": post(.mouseMoved, a[0], a[1])
+case "click": post(.mouseMoved, a[0], a[1]); post(.leftMouseDown, a[0], a[1]); post(.leftMouseUp, a[0], a[1])
+default:
+    post(.mouseMoved, a[0], a[1]); post(.leftMouseDown, a[0], a[1])
+    for i in 1...20 {
+        let t = Double(i) / 20
+        post(.leftMouseDragged, a[0] + (a[2] - a[0]) * t, a[1] + (a[3] - a[1]) * t)
+    }
+    post(.leftMouseUp, a[2], a[3])
+}
+SWIFT
+swiftc -O $work/mouse.swift -o $work/mouse || exit 1
 
 ax() { osascript -e "tell application \"System Events\" to tell process \"Minutes\" to $1" >/dev/null 2>&1; }
 activate() { osascript -e 'tell application id "sk.softverse.OfflineMeetingSummary" to activate' >/dev/null 2>&1; }
@@ -55,10 +81,47 @@ grab() {
   echo "  FAILED ${1:t}"; return 1
 }
 
+# The export window of the open session: range from 25:00, a crop of two columns, the playhead at 25:00.
+export_window() { # <file> <lang>
+  local win='(first window whose subrole is "AXStandardWindow")'
+  local left="scroll area 1 of group 1 of splitter group 1 of group 1 of $win"
+  local crop="Crop to a part of the screen"; [[ $2 == sk ]] && crop="Orezať na časť obrazovky"
+  # The popover closes after the screenshot and opens again on its first tab. Open the session again.
+  for t in 1 2 3 4 5; do
+    ax 'get window 1' || { ax 'click menu bar item 1 of menu bar 2'; sleep 2; }
+    ax 'click radio button 2 of radio group 1 of group 1 of window 1'; sleep 1
+    ax 'perform action "AXPress" of button 3 of UI element 1 of scroll area 1 of group 1 of window 1'; sleep 1.5
+    ax 'perform action "AXPress" of (last button of scroll area 1 of group 1 of window 1)'; sleep 2
+    ax "get $left" && break
+  done
+  for i in {1..10}; do ax "get $left" && break; sleep 1; done
+  ax "set size of $win to {1240, 840}"; ax "set position of $win to {80, 60}"; sleep 1
+  activate; sleep 1
+  # The preview: the top of the settings column, 45 % of its height, the 16:10 video in the middle.
+  local frame=(${(s:, :)$(osascript -e "tell application \"System Events\" to tell process \"Minutes\" to get {position, size} of $left")})
+  local -F sx=$frame[1] sy=$frame[2] sw=$frame[3] sh=$frame[4]
+  local -F ph=$(( sh * 0.45 < 180 ? 180 : (sh * 0.45 > 460 ? 460 : sh * 0.45) )) pw=$(( sw - 32 ))
+  local -F vw=$(( ph * 1.6 < pw ? ph * 1.6 : pw )); local -F vh=$(( vw / 1.6 ))
+  local -F x0=$(( sx + 16 + (pw - vw) / 2 )) y0=$(( sy + 16 + (ph - vh) / 2 ))
+  ax "click checkbox \"$crop\" of $left"; sleep 1
+  $work/mouse drag $(( x0 + 3 )) $(( y0 + 3 )) $(( x0 + vw * 0.33 )) $(( y0 + vh * 0.14 )); sleep 0.5
+  $work/mouse drag $(( x0 + vw - 3 )) $(( y0 + vh - 3 )) $(( x0 + vw * 0.965 )) $(( y0 + vh * 0.95 )); sleep 0.5
+  ax "set focused of text field 1 of $left to true"; ax "set value of text field 1 of $left to \"25:00\""
+  ax 'keystroke return'; sleep 0.5
+  # A click on the transcript line at 25:00 moves the playhead there.
+  local row=(${(s:, :)$(osascript -e "tell application \"System Events\" to tell process \"Minutes\" to get {position, size} of UI element 7 of UI element 1 of scroll area 1 of group 2 of splitter group 1 of group 1 of $win")})
+  $work/mouse click $(( row[1] + 120 )) $(( row[2] + row[4] / 2 )); sleep 1
+  # The pointer must not be over the preview, else the player shows its controls.
+  $work/mouse move $(( sx + sw + 200 )) $(( sy + sh - 20 )); sleep 2
+  grab $1 0
+  ax "click button 1 of $win"; sleep 1
+}
+
 shoot() { # <lang>
   local lang=$1 suffix=""; [[ $lang == sk ]] && suffix="-sk"
   echo "$lang"
-  python3 -I $here/site_samples.py $work/samples-$lang $lang >/dev/null
+  swift $here/site_demo_screen.swift $work/screen-$lang.png $lang || return 1
+  python3 -I $here/site_samples.py $work/samples-$lang $lang $work/screen-$lang.png >/dev/null || return 1
   launch $lang $work/samples-$lang
   for i in {1..60}; do ax 'get menu bar 2' && break; sleep 1; done
   ax 'get menu bar 2' || { echo "The Minutes icon is not in the menu bar."; return 1; }
@@ -69,9 +132,12 @@ shoot() { # <lang>
   ax 'click radio button 2 of radio group 1 of group 1 of window 1'
   grab $images/popover-sessions$suffix.png 101
   # The third session is "sprint planning" with two summaries. Open it and the summary form.
+  # The cards: Transcript, Outputs, Summary, Screen recording. The second to last button opens the summary form.
   ax 'perform action "AXPress" of button 3 of UI element 1 of scroll area 1 of group 1 of window 1'; sleep 1.5
-  ax 'perform action "AXPress" of (last button of scroll area 1 of group 1 of window 1)'
+  ax 'perform action "AXPress" of button -2 of scroll area 1 of group 1 of window 1'
   grab $images/popover-session$suffix.png 101
+  # The last button is Export video… in the Screen recording card.
+  export_window $images/export-video$suffix.png $lang
 
   # Settings with the default sessions folder, so the path shows as ~/Meetings.
   launch $lang $HOME/Meetings
@@ -90,7 +156,8 @@ shoot() { # <lang>
 }
 
 language=$(defaults read sk.softverse.OfflineMeetingSummary AppleLanguages 2>/dev/null | tr -d ' \n()"')
-for lang in ${@:-en sk}; do shoot $lang; done
+(( $# )) || set -- en sk
+for lang in "$@"; do shoot $lang; done
 quit_app
 # -appLanguage writes AppleLanguages for the app. Put the earlier value back.
 if [[ -n $language ]]; then defaults write sk.softverse.OfflineMeetingSummary AppleLanguages -array $language

@@ -7,6 +7,8 @@ public enum SessionOperation: String, Sendable, CaseIterable {
     case merge
     /// Copies and converts imported files into a new session (ADR-0034).
     case importing
+    /// Reads the media files of the session into a video file (ADR-0038). A cleanup must not delete them meanwhile.
+    case export
 }
 
 /// Decides which operations may run on a session (ADR-0023).

@@ -458,6 +458,16 @@
         }
       }
     },
+    "Another job uses this session now. Wait until it ends." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session teraz používa iná úloha. Počkajte, kým skončí."
+          }
+        }
+      }
+    },
     "App data" : {
       "localizations" : {
         "sk" : {
@@ -514,6 +524,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iba zvuk"
+          }
+        }
+      }
+    },
+    "Audio recording" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvukový záznam"
           }
         }
       }
@@ -638,6 +658,16 @@
         }
       }
     },
+    "Cannot export this session" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Túto session sa nedá exportovať"
+          }
+        }
+      }
+    },
     "Cannot free up space in %@: %@" : {
       "localizations" : {
         "sk" : {
@@ -718,12 +748,32 @@
         }
       }
     },
+    "Clear" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazať"
+          }
+        }
+      }
+    },
     "Clear search" : {
       "localizations" : {
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vymazať hľadanie"
+          }
+        }
+      }
+    },
+    "Click a line to play it. Use the buttons to set the start or the end." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kliknutím na riadok ho prehráte. Tlačidlami nastavíte začiatok alebo koniec."
           }
         }
       }
@@ -824,6 +874,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vytvoriť zápis"
+          }
+        }
+      }
+    },
+    "Crop" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orezať"
+          }
+        }
+      }
+    },
+    "Crop to a part of the screen" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orezať na časť obrazovky"
           }
         }
       }
@@ -1081,6 +1151,16 @@
         }
       }
     },
+    "Drag the frame or its corners in the preview." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V náhľade potiahnite rámik alebo jeho rohy."
+          }
+        }
+      }
+    },
     "Drop to import" : {
       "localizations" : {
         "sk" : {
@@ -1121,12 +1201,122 @@
         }
       }
     },
+    "End" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koniec"
+          }
+        }
+      }
+    },
+    "End at the end of the session" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skončiť na konci session"
+          }
+        }
+      }
+    },
+    "End here" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skončiť tu"
+          }
+        }
+      }
+    },
+    "End the export after this segment" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skončiť export po tomto úseku prepisu"
+          }
+        }
+      }
+    },
     "English" : {
       "localizations" : {
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Angličtina"
+          }
+        }
+      }
+    },
+    "Export audio…" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportovať zvuk…"
+          }
+        }
+      }
+    },
+    "Export only a part of the screen" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportovať iba časť obrazovky"
+          }
+        }
+      }
+    },
+    "Export the whole session or a part of it as one file with all audio" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportovať celú session alebo jej časť ako jeden súbor so všetkým zvukom"
+          }
+        }
+      }
+    },
+    "Export video" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export videa"
+          }
+        }
+      }
+    },
+    "Export video – %@" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export videa – %@"
+          }
+        }
+      }
+    },
+    "Export video…" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportovať video…"
+          }
+        }
+      }
+    },
+    "Exported %@" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportované: %@"
           }
         }
       }
@@ -1157,6 +1347,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Priečinok"
+          }
+        }
+      }
+    },
+    "For example 25:00 or 1:05:30" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napríklad 25:00 alebo 1:05:30"
           }
         }
       }
@@ -1277,6 +1477,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uvoľnené: %@"
+          }
+        }
+      }
+    },
+    "From the beginning" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Od začiatku"
+          }
+        }
+      }
+    },
+    "Full HD, H.264 (plays everywhere)" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full HD, H.264 (prehrá sa všade)"
           }
         }
       }
@@ -1461,6 +1681,26 @@
         }
       }
     },
+    "Length" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dĺžka"
+          }
+        }
+      }
+    },
+    "Length of the selection" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dĺžka výberu"
+          }
+        }
+      }
+    },
     "Licenses" : {
       "localizations" : {
         "sk" : {
@@ -1511,6 +1751,16 @@
         }
       }
     },
+    "Loading the recording…" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítavam záznam…"
+          }
+        }
+      }
+    },
     "Local model" : {
       "localizations" : {
         "sk" : {
@@ -1530,6 +1780,12 @@
           }
         }
       }
+    },
+    "M4A" : {
+      "shouldTranslate" : false
+    },
+    "MP4" : {
+      "shouldTranslate" : false
     },
     "Make a session from an audio or video file. You can also drop files here." : {
       "localizations" : {
@@ -1797,6 +2053,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Žiadny nástroj nie je zapnutý. Zapnite nástroj v Nastaveniach → Modely."
+          }
+        }
+      }
+    },
+    "No transcript" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadny prepis"
           }
         }
       }
@@ -2134,12 +2400,62 @@
         }
       }
     },
+    "Picture" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obraz"
+          }
+        }
+      }
+    },
     "Pictures of the screen in the minutes, and import of more file types." : {
       "localizations" : {
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obrázky obrazovky v zápisnici a import ďalších typov súborov."
+          }
+        }
+      }
+    },
+    "Play from here" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prehrať odtiaľto"
+          }
+        }
+      }
+    },
+    "Play from start" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prehrať od začiatku"
+          }
+        }
+      }
+    },
+    "Play selection" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prehrať výber"
+          }
+        }
+      }
+    },
+    "Play the selection from its start" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prehrať výber od jeho začiatku"
           }
         }
       }
@@ -2194,6 +2510,16 @@
         }
       }
     },
+    "Quality" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kvalita"
+          }
+        }
+      }
+    },
     "Quit" : {
       "localizations" : {
         "sk" : {
@@ -2210,6 +2536,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukončiť Minutes"
+          }
+        }
+      }
+    },
+    "Range" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Úsek"
           }
         }
       }
@@ -2260,6 +2596,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Počas stretnutia nahrajte obrazovku, systémový zvuk a svoj mikrofón."
+          }
+        }
+      }
+    },
+    "Recorded size, HEVC (smaller file)" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahraná veľkosť, HEVC (menší súbor)"
           }
         }
       }
@@ -2464,12 +2810,32 @@
         }
       }
     },
+    "Screen recording" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Záznam obrazovky"
+          }
+        }
+      }
+    },
     "Search" : {
       "localizations" : {
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hľadať"
+          }
+        }
+      }
+    },
+    "Search the transcript" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hľadať v prepise"
           }
         }
       }
@@ -2490,6 +2856,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vyberte zvukové alebo video súbory. Aplikácia ich skopíruje. Pôvodné súbory zostanú na svojom mieste."
+          }
+        }
+      }
+    },
+    "Selected range" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybraný úsek"
           }
         }
       }
@@ -2533,6 +2909,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Priečinok sessions"
+          }
+        }
+      }
+    },
+    "Set the end to the current position of the playback" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastaviť koniec na aktuálnu pozíciu prehrávania"
+          }
+        }
+      }
+    },
+    "Set the start to the current position of the playback" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastaviť začiatok na aktuálnu pozíciu prehrávania"
           }
         }
       }
@@ -2597,12 +2993,32 @@
         }
       }
     },
+    "Size of the picture before the export scales it" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veľkosť obrazu pred zmenšením pri exporte"
+          }
+        }
+      }
+    },
     "Slovak" : {
       "localizations" : {
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Slovenčina"
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuk"
           }
         }
       }
@@ -2627,12 +3043,52 @@
         }
       }
     },
+    "Start" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Začiatok"
+          }
+        }
+      }
+    },
+    "Start at the beginning of the session" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Začať na začiatku session"
+          }
+        }
+      }
+    },
+    "Start here" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Začať tu"
+          }
+        }
+      }
+    },
     "Start recording" : {
       "localizations" : {
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Začať nahrávanie"
+          }
+        }
+      }
+    },
+    "Start the export at this segment" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Začať export na tomto úseku prepisu"
           }
         }
       }
@@ -2880,6 +3336,16 @@
         }
       }
     },
+    "The app cannot read %@." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikácia nevie prečítať %@."
+          }
+        }
+      }
+    },
     "The app checks once a day. It never restarts for an update during a recording or a job." : {
       "localizations" : {
         "sk" : {
@@ -3026,6 +3492,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disk je takmer plný, preto aplikácia zastavila nahrávanie. Uložená časť zostala."
+          }
+        }
+      }
+    },
+    "The export failed: %@" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export zlyhal: %@"
+          }
+        }
+      }
+    },
+    "The export was cancelled." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export bol zrušený."
           }
         }
       }
@@ -3240,6 +3726,16 @@
         }
       }
     },
+    "The selected range has no recording." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybraný úsek nemá záznam."
+          }
+        }
+      }
+    },
     "The selected screen is not available. Select another screen." : {
       "localizations" : {
         "sk" : {
@@ -3266,6 +3762,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Session ešte nemá prepis."
+          }
+        }
+      }
+    },
+    "The session has no video or audio to export." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session nemá video ani zvuk na export."
           }
         }
       }
@@ -3420,6 +3926,16 @@
         }
       }
     },
+    "The video export is not available for this recording." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export videa nie je pre tento záznam dostupný."
+          }
+        }
+      }
+    },
     "There is no older session." : {
       "localizations" : {
         "sk" : {
@@ -3446,6 +3962,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Na import súboru %@ nainštalujte ffmpeg (brew install ffmpeg)."
+          }
+        }
+      }
+    },
+    "To the end" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do konca"
           }
         }
       }
@@ -3703,6 +4229,16 @@
         }
       }
     },
+    "Use playhead" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použiť aktuálnu pozíciu"
+          }
+        }
+      }
+    },
     "User guide" : {
       "localizations" : {
         "sk" : {
@@ -3732,6 +4268,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Video a zvuk sú zmazané, prepis nejde zopakovať"
+          }
+        }
+      }
+    },
+    "Volume" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasitosť"
           }
         }
       }
@@ -3782,6 +4328,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kam idú údaje"
+          }
+        }
+      }
+    },
+    "Whole screen" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celá obrazovka"
+          }
+        }
+      }
+    },
+    "With a transcript, you can find the start and the end by the text." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S prepisom nájdete začiatok a koniec podľa textu."
           }
         }
       }

@@ -80,9 +80,25 @@ You can repeat each step without a new recording. "Transcribed" does not mean "c
 Decision: [ADR-0036](../../docs/adr/0036-session-detail-result-first-and-shared-styles.md).
 
 - The title is the topic, the same as in the list. The date is below it.
-- The result comes first: the Outputs card is above the Transcript and Summary cards.
+- The cards follow the work ([ADR-0039](../../docs/adr/0039-session-detail-card-order.md)): Transcript, Outputs, Summary, Screen recording.
 - Each output row shows the topic, the version and the time. The file name is in the tooltip.
 - With a summary, the Summary card is one row with **New summary…**. The form opens without a summary, while a summary job runs, after a failure, or after a click on **New summary…**. A new summary closes the form again.
+
+## Video export (ADR-0038)
+
+Decision: [ADR-0038](../../docs/adr/0038-video-export-of-a-session.md).
+
+- Session detail: the **Screen recording** card (or **Audio recording**) shows the length and has **Export video…**. **More actions** has the same item. The card is not shown while the session records or when its media is deleted.
+- The window uses the AppKit `AVPlayerView`. SwiftUI `VideoPlayer` crashed the app when its type loaded.
+- The window has the card style of the popover: the preview on top, the cards **Range**, **Picture** and **Sound** below it, the transcript in a sidebar, and a bottom bar with the length, the picture size, the format and **Export video…**.
+- The window plays the whole session without the breaks between the parts. Times are on the combined timeline, the same as in the transcript.
+- The range bar shows the recordings, the breaks, the selected range and the playhead. A click moves the playhead. A drag of a handle moves the start or the end.
+- **Start** and **End** accept `25:00` or `1:05:30`. The buttons take the playhead, the beginning or the end.
+- The transcript is on the right, with a search field. A click plays from a segment. **Start here** and **End here** set the range.
+- Switches and volume for **Microphone** and **System audio** (an imported session: **Audio**). The preview changes at once.
+- **Crop** shows a frame over the preview. The area outside the frame is dark. Drag the frame to move it, drag a corner to change its size. **Whole screen** resets it. The size in pixels is next to the video quality.
+- Video: **Full HD, H.264** (default) or **Recorded size, HEVC**. A range without video gives an M4A file.
+- **Export video…** asks for the file name and shows the progress in percent with **Cancel**. Then **Show in Finder**.
 
 ## Popover styles
 

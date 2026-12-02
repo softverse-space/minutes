@@ -2,6 +2,17 @@
 
 What changed for you in each version. Short and for users: no internal details, no links to decisions or code.
 
+## Unreleased
+
+### New
+- **Video export:** export a session as one video file with the screen, your microphone and the system audio. Select the range, for example from minute 25 to the end, also from the transcript. You can crop the video to a part of the screen. Session detail → Export video….
+
+### Changed
+- **Session detail:** the transcript is on top, then your summaries, the form for a new summary and the recording.
+
+### Fixed
+- **Session detail:** when you open a session from the list, it shows its running transcription or summary. Before, it showed "Not done yet" while the transcription ran.
+
 ## 1.4.0 – 2026-11-24
 
 ### New
