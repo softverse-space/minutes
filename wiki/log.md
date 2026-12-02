@@ -318,3 +318,9 @@
 - Later the same day: the export window uses `AVPlayerView` (SwiftUI `VideoPlayer` crashed the app), a Screen recording card in the session detail, and a crop of the picture.
 - Later: a new design of the export window (cards Range, Picture and Sound, a transcript sidebar, a bottom bar) and a new order of the cards in the session detail. ADR: new 0039 (proposed), amends 0036.
 - Later: the website screenshot script also shows the export window, with a video of an invented task board (no real recording).
+
+## [2026-12-02] release | Minutes 1.5.0
+- New: video export of a session (screen, microphone and system audio, a range, a crop).
+- Changed: the order of the cards in the session detail.
+- Fixed: the session detail shows a running transcription or summary.
+- Version 1.5.0, build 7. Update through Sparkle from 1.4.0.
