@@ -12,9 +12,9 @@
 Minutes records your meeting, transcribes the speech and writes the minutes from a template.<br>
 Video and audio stay on your local machine.
 
-![macOS 15+](https://img.shields.io/badge/macOS-15%2B-15173d) ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-M1%2B-15173d) ![Swift](https://img.shields.io/badge/Swift-SwiftUI-ff6b4a) ![version](https://img.shields.io/badge/version-1.4.0-ffb347) ![license](https://img.shields.io/badge/license-Apache--2.0-15173d)
+![macOS 15+](https://img.shields.io/badge/macOS-15%2B-15173d) ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-M1%2B-15173d) ![Swift](https://img.shields.io/badge/Swift-SwiftUI-ff6b4a) ![version](https://img.shields.io/badge/version-1.5.0-ffb347) ![license](https://img.shields.io/badge/license-Apache--2.0-15173d)
 
-**[Download Minutes 1.4.0](https://github.com/softverse-space/minutes/releases/latest)** · [Website and user guide](https://softverse-space.github.io/minutes/) · [Build from source](#build-from-source) · [Changelog](apps/macos/CHANGELOG.md) · [Decisions (ADR)](docs/adr/README.md)
+**[Download Minutes 1.5.0](https://github.com/softverse-space/minutes/releases/latest)** · [Website and user guide](https://softverse-space.github.io/minutes/) · [Build from source](#build-from-source) · [Changelog](apps/macos/CHANGELOG.md) · [Decisions (ADR)](docs/adr/README.md)
 
 </div>
 
@@ -64,9 +64,9 @@ While it runs, the ring of the menu bar icon fills. You can use your Mac as usua
 
 ### `00:49` Minutes – from a template, not from the model's mood
 
-<img src="apps/site/images/popover-session.png" align="right" width="300" alt="Session detail: Transcript card, Summary card with options and the Create summary button, Outputs card">
+<img src="apps/site/images/popover-session.png" align="right" width="300" alt="Session detail: Transcript card, Outputs card, Summary card with options and the Create summary button, Screen recording card">
 
-In the session detail, select a template, a detail level, a model and a language. In **Extra**, write what to focus on. Click **Create summary**.
+In the session detail, select a template, a detail level, a model and a language. In **Extra**, write what to focus on. Click **Create summary**. The finished summaries are below the transcript.
 
 | Brief | Medium | Detailed |
 |---|---|---|
@@ -94,6 +94,18 @@ The **Sessions** tab lists your recordings by day. The session name is the topic
 ```
 
 <br clear="right">
+
+### `later` Export – a part of the meeting as one video
+
+<img src="apps/site/images/export-video.png" alt="Export video window: preview with a crop frame, range from 25:00 to the end, Picture and Sound cards, transcript on the right">
+
+In the session detail, click **Export video…**. You get one MP4 file with the screen, your microphone and the system audio, in sync.
+
+- Select the range on the bar, in the **Start** and **End** fields, or with a click on a line of the transcript. For example from minute 25 to the end.
+- Crop the picture to a part of the screen, for example only the shared window.
+- Turn each audio source on or off and set its volume. The preview plays what the file gets.
+
+The export runs on your Mac. The breaks between the parts of a session are not in the video. **Free up space** deletes the video, so export it first.
 
 ## The menu bar icon tells you what is going on
 
@@ -144,7 +156,7 @@ App language (English or Slovak), sessions folder, video quality, transcription 
 
 ### Download the app
 
-1. Download [`Minutes-1.4.0.dmg`](https://github.com/softverse-space/minutes/releases/latest) from GitHub. Open it and move Minutes to Applications.
+1. Download [`Minutes-1.5.0.dmg`](https://github.com/softverse-space/minutes/releases/latest) from GitHub. Open it and move Minutes to Applications.
 2. Open Minutes. The icon appears in the menu bar, and the window **Welcome to Minutes** shows the setup steps.
 3. In the window, click **Allow** for the screen recording and for the microphone. Allow Minutes in System Settings → Privacy & Security → Screen & System Audio Recording. Restart the app.
 4. In the window, click **Download** for the transcription model. It downloads once. To open the window again, right-click the icon and click **Setup guide…**.

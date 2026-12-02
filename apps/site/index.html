@@ -195,6 +195,8 @@
   .shot { margin: 0; position: relative; border-radius: var(--radius); background: var(--wall); padding: clamp(36px, 5vw, 56px) clamp(12px, 4vw, 48px) clamp(16px, 3vw, 36px); overflow: hidden; }
   .shot img { width: min(100%, 446px); margin: 0 auto; transition: transform .6s var(--ease-out); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) { .shot:hover img { transform: translateY(-6px); } }
+  .shot.wide { margin-top: 28px; }
+  .shot.wide img { width: min(100%, 1080px); }
   .shot figcaption { position: absolute; left: 18px; top: 16px; font: 600 12px var(--mono); color: rgba(255, 255, 255, .9); }
 
   .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0; max-width: 54ch; }
@@ -353,7 +355,7 @@
 <div class="wrap" id="top">
   <section class="hero">
     <div>
-      <div class="kicker" data-i18n="hero.eyebrow">macOS menu bar app · version 1.4.0</div>
+      <div class="kicker" data-i18n="hero.eyebrow">macOS menu bar app · version 1.5.0</div>
       <h1 data-i18n="hero.title">Meeting over.<br><em>Minutes</em> done.</h1>
       <p class="lead" data-i18n="hero.lead">Minutes records your meeting, transcribes the speech and writes the minutes from a template. Video and audio stay on your local machine.</p>
       <div class="actions">
@@ -441,7 +443,7 @@
       <div class="prose">
         <div class="stamp" data-i18n="sum.stamp"><time>00:49</time> minutes</div>
         <h2 data-i18n="sum.title">Minutes from a template, not from the model's <em>mood</em>.</h2>
-        <p data-i18n="sum.p1">In the session detail, select a template, a detail level, a model and a language. In <b>Extra</b>, write what to focus on. Click <b>Create summary</b>. The finished summaries are at the top of the detail. <b>New summary…</b> opens the options again.</p>
+        <p data-i18n="sum.p1">In the session detail, select a template, a detail level, a model and a language. In <b>Extra</b>, write what to focus on. Click <b>Create summary</b>. The finished summaries are below the transcript. <b>New summary…</b> opens the options again.</p>
         <div class="levels" data-i18n="sum.levels">
           <div><b>Brief</b>Decisions, tasks, open questions. Half a page.</div>
           <div><b>Medium</b>2–5 points for each topic. About a page.</div>
@@ -451,7 +453,7 @@
         <p data-i18n="sum.p3">Each summary is a new file in the session folder. The old one stays. The copy button puts the summary on the clipboard: Mail, Teams and Word paste formatted text. <b>Show prompt</b> opens the full text that the model gets.</p>
       </div>
       <figure class="shot">
-        <img src="images/popover-session.png" data-src-sk="images/popover-session-sk.png" data-i18n-alt="alt.session" alt="Session detail: Outputs with two summaries, Transcript card, Summary card with options and the Create summary button" width="892" height="1540" loading="lazy">
+        <img src="images/popover-session.png" data-src-sk="images/popover-session-sk.png" data-i18n-alt="alt.session" alt="Session detail: Transcript card, Outputs with two summaries, Summary card with options and the Create summary button, Screen recording card with the Export video button" width="892" height="1540" loading="lazy">
         <figcaption data-i18n="cap.session">Session detail</figcaption>
       </figure>
     </div>
@@ -473,6 +475,26 @@
       <figure class="shot">
         <img src="images/popover-sessions.png" data-src-sk="images/popover-sessions-sk.png" data-i18n-alt="alt.sessions" alt="Sessions tab with a list of recordings and search" width="892" height="1184" loading="lazy">
         <figcaption>Sessions</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="export" data-state="done">
+    <div class="wrap">
+      <div class="prose">
+        <div class="stamp" data-i18n="ex.stamp"><time>later</time> export</div>
+        <h2 data-i18n="ex.title">Share a part of the meeting as one video.</h2>
+        <p data-i18n="ex.p1">In the session detail, click <b>Export video…</b>. You get one MP4 file with the screen, your microphone and the system audio, in sync.</p>
+        <ul data-i18n="ex.list">
+          <li>Select the range on the bar, in the Start and End fields, or with a click on a line of the transcript. For example from minute 25 to the end.</li>
+          <li>Crop the picture to a part of the screen, for example only the shared window.</li>
+          <li>Turn each audio source on or off and set its volume. The preview plays what the file gets.</li>
+        </ul>
+        <p data-i18n="ex.p2">The export runs on your Mac. The breaks between the parts of a session are not in the video. <b>Free up space</b> deletes the video, so export it first.</p>
+      </div>
+      <figure class="shot wide">
+        <img src="images/export-video.png" data-src-sk="images/export-video-sk.png" data-i18n-alt="alt.export" alt="Export video window: preview with a crop frame, range from 25:00 to the end, Picture and Sound cards, transcript on the right" width="2704" height="1904" loading="lazy">
+        <figcaption data-i18n="cap.export">Export video</figcaption>
       </figure>
     </div>
   </section>
@@ -553,7 +575,7 @@
         <div>
         <h3 class="sub" data-i18n="in.dl">Download the app</h3>
         <ol class="steps" data-i18n="in.steps">
-          <li>Download <a href="https://github.com/softverse-space/minutes/releases/latest"><code>Minutes-1.4.0.dmg</code></a> from GitHub. Open it and move Minutes to Applications.</li>
+          <li>Download <a href="https://github.com/softverse-space/minutes/releases/latest"><code>Minutes-1.5.0.dmg</code></a> from GitHub. Open it and move Minutes to Applications.</li>
           <li>Open Minutes. The icon appears in the menu bar, and the window <b>Welcome to Minutes</b> shows the setup steps.</li>
           <li>In the window, click <b>Allow</b> for the screen recording and for the microphone. Allow Minutes in System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording. Restart the app.</li>
           <li>In the window, click <b>Download</b> for the transcription model. It downloads once. To open the window again, right-click the icon and click <b>Setup guide…</b>.</li>
@@ -571,7 +593,7 @@
             <tr><th>Network</th><td>none for local models; else what your model needs</td></tr>
             <tr><th>Tools</th><td>OpenCode; optionally Claude Code, Codex and ffmpeg</td></tr>
           </table>
-          <a class="btn primary" href="https://github.com/softverse-space/minutes/releases/latest"><span data-i18n="cta.download">Download Minutes 1.4.0</span> <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn primary" href="https://github.com/softverse-space/minutes/releases/latest"><span data-i18n="cta.download">Download Minutes 1.5.0</span> <span class="arr" aria-hidden="true">↓</span></a>
           <p class="trust" data-i18n="in.trust">Signed and notarized by Apple</p>
         </div>
       </div>
@@ -625,7 +647,7 @@
       <div class="finale">
         <div class="sheet">
           <div class="stamp" data-i18n="cl.stamp">minutes of this page</div>
-          <h2>Minutes 1.4.0</h2>
+          <h2>Minutes 1.5.0</h2>
           <dl data-i18n="cl.items">
             <dt>decision</dt><dd>Minutes takes the minutes. The data stays on your local machine.</dd>
             <dt>task</dt><dd>Install Minutes – you – before your next meeting.</dd>
@@ -645,7 +667,7 @@
 <footer>
   <div class="wrap">
     <span>Minutes · Softverse, spol. s r. o.</span>
-    <span data-i18n="ft.version">open source · version 1.4.0</span>
+    <span data-i18n="ft.version">open source · version 1.5.0</span>
     <a href="https://github.com/softverse-space/minutes" data-i18n="ft.source">Source code on GitHub</a>
   </div>
 </footer>
@@ -789,8 +811,8 @@
     'skip': 'Preskočiť na obsah',
     'nav.how': 'Ako to funguje', 'nav.privacy': 'Súkromie', 'nav.install': 'Inštalácia', 'nav.faq': 'Otázky',
     'cta.install': 'Nainštalovať',
-    'cta.download': 'Stiahnuť Minutes 1.4.0',
-    'hero.eyebrow': 'aplikácia do menu baru macOS · verzia 1.4.0',
+    'cta.download': 'Stiahnuť Minutes 1.5.0',
+    'hero.eyebrow': 'aplikácia do menu baru macOS · verzia 1.5.0',
     'hero.title': 'Porada skončí.<br><em>Zápis</em> je hotový.',
     'hero.lead': 'Minutes nahrá stretnutie, prepíše reč a pripraví zápis podľa šablóny. Video ani zvuk neopustia váš lokálny počítač.',
     'hero.meta': 'Apple Silicon · macOS 15 a novší · SK, CS, EN · <a href="https://github.com/softverse-space/minutes">open source na GitHube</a>',
@@ -816,11 +838,11 @@
     'tr.doc': '<p><time>00:00:04</time><span><span class="who">ostatní</span>Dobré ráno. Počujete ma všetci?</span></p><p><time>00:00:09</time><span><span class="who">ja</span>Áno. Začnime releasom.</span></p><p><time>00:03:12</time><span><span class="who">ostatní</span>Release posunieme na štvrtok.</span></p><p><time>00:03:20</time><span><span class="who">ja</span>Dobre, testy dokončíme do stredy.</span></p>',
     'sum.stamp': '<time>00:49</time> zápis',
     'sum.title': 'Zápis podľa šablóny, nie podľa <em>nálady</em> modelu.',
-    'sum.p1': 'V detaile session vyberte šablónu, úroveň detailu, model a jazyk. Do poľa <b>Doplnenie</b> napíšte, na čo sa zamerať. Kliknite na <b>Vytvoriť zápis</b>. Hotové zápisy sú hore v detaile. <b>Nový zápis…</b> znova otvorí voľby.',
+    'sum.p1': 'V detaile session vyberte šablónu, úroveň detailu, model a jazyk. Do poľa <b>Doplnenie</b> napíšte, na čo sa zamerať. Kliknite na <b>Vytvoriť zápis</b>. Hotové zápisy sú pod prepisom. <b>Nový zápis…</b> znova otvorí voľby.',
     'sum.levels': '<div><b>Stručná</b>Rozhodnutia, úlohy, otvorené otázky. Pol strany.</div><div><b>Stredná</b>2–5 bodov ku každej téme. Asi strana.</div><div><b>Detailná</b>Argumenty, čísla a dôvody rozhodnutí.</div>',
     'sum.p2': 'Šablóny sú Markdown súbory: štandardný zápis, vlastné šablóny (napríklad firemný formát) alebo jednorazový pokyn. Ak model potrebuje vidieť obrazovku, vyreže si snímku z videa v danom čase.',
     'sum.p3': 'Každý zápis je nový súbor v priečinku session. Starý zostane. Tlačidlo kopírovania dá zápis do schránky: Mail, Teams a Word vložia formátovaný text. <b>Zobraziť prompt</b> otvorí celý text, ktorý dostane model.',
-    'alt.session': 'Detail session: Výstupy s dvoma zápismi, karta Prepis, karta Zápis s voľbami a tlačidlom Vytvoriť zápis',
+    'alt.session': 'Detail session: karta Prepis, Výstupy s dvoma zápismi, karta Zápis s voľbami a tlačidlom Vytvoriť zápis, karta Záznam obrazovky s tlačidlom Exportovať video',
     'cap.session': 'Detail session',
     'ses.stamp': '<time>neskôr</time> sessions',
     'ses.title': 'Každé stretnutie má svoj priečinok.',
@@ -828,6 +850,13 @@
     'ses.p2': '<b>Uvoľniť miesto</b> zmaže video, zvuk a snímky. Prepis a zápisy zostanú. <b>Vymazať session</b> presunie priečinok do Koša.',
     'ses.p3': 'Zastavili ste nahrávanie omylom, alebo sa Mac reštartoval? Kliknite na <b>Pokračovať v nahrávaní</b>: nová nahrávka bude ďalšou časťou tej istej session. Dve samostatné sessions spojíte cez <b>Zlúčiť s predchádzajúcou session</b>. Pre celé stretnutie dostanete jeden prepis a jeden zápis.',
     'alt.sessions': 'Záložka Sessions so zoznamom nahrávok a vyhľadávaním',
+    'ex.stamp': '<time>neskôr</time> export',
+    'ex.title': 'Časť stretnutia ako jedno video.',
+    'ex.p1': 'V detaile session kliknite na <b>Exportovať video…</b>. Dostanete jeden súbor MP4 s obrazovkou, vaším mikrofónom a systémovým zvukom, presne zosynchronizovaný.',
+    'ex.list': '<li>Úsek vyberte na lište, v poliach Začiatok a Koniec alebo kliknutím na riadok prepisu. Napríklad od 25. minúty do konca.</li><li>Obraz orežte na časť obrazovky, napríklad len na zdieľané okno.</li><li>Každý zdroj zvuku zapnite alebo vypnite a nastavte mu hlasitosť. Náhľad prehrá to, čo dostane súbor.</li>',
+    'ex.p2': 'Export beží na vašom Macu. Prestávky medzi časťami session vo videu nie sú. <b>Uvoľniť miesto</b> video zmaže, preto ho exportujte skôr.',
+    'alt.export': 'Okno Exportovať video: náhľad s rámom orezania, úsek od 25:00 do konca, karty Obraz a Zvuk, prepis vpravo',
+    'cap.export': 'Exportovať video',
     'pr.stamp': 'súkromie',
     'pr.title': 'Čo zostane na vašom <em>lokálnom počítači</em> a čo nie.',
     'pr.mac': 'váš lokálny počítač',
@@ -859,7 +888,7 @@
     'st.tab.summary': 'Zápis', 'st.tab.models': 'Modely', 'st.tab.about': 'O aplikácii',
     'in.stamp': 'inštalácia',
     'in.title': 'Päť krokov k prvému zápisu.',
-    'in.steps': '<li>Stiahnite <a href="https://github.com/softverse-space/minutes/releases/latest"><code>Minutes-1.4.0.dmg</code></a> z GitHubu. Otvorte ho a presuňte Minutes do Applications.</li><li>Spustite Minutes. Ikona sa ukáže v menu bare a okno <b>Vitajte v Minutes</b> ukáže kroky nastavenia.</li><li>V okne kliknite na <b>Povoliť</b> pri nahrávaní obrazovky a pri mikrofóne. Povoľte Minutes v System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording. Aplikáciu reštartujte.</li><li>V okne kliknite na <b>Stiahnuť</b> pri modeli na prepis. Stiahne sa raz. Okno znova otvoríte pravým klikom na ikonu → <b>Sprievodca nastavením…</b>.</li><li>Nainštalujte OpenCode a nastavte model: lokálny (napríklad Ollama), firemný server alebo cloud:<pre>brew install opencode ffmpeg</pre></li>',
+    'in.steps': '<li>Stiahnite <a href="https://github.com/softverse-space/minutes/releases/latest"><code>Minutes-1.5.0.dmg</code></a> z GitHubu. Otvorte ho a presuňte Minutes do Applications.</li><li>Spustite Minutes. Ikona sa ukáže v menu bare a okno <b>Vitajte v Minutes</b> ukáže kroky nastavenia.</li><li>V okne kliknite na <b>Povoliť</b> pri nahrávaní obrazovky a pri mikrofóne. Povoľte Minutes v System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording. Aplikáciu reštartujte.</li><li>V okne kliknite na <b>Stiahnuť</b> pri modeli na prepis. Stiahne sa raz. Okno znova otvoríte pravým klikom na ikonu → <b>Sprievodca nastavením…</b>.</li><li>Nainštalujte OpenCode a nastavte model: lokálny (napríklad Ollama), firemný server alebo cloud:<pre>brew install opencode ffmpeg</pre></li>',
     'in.req.title': 'Čo potrebujete',
     'in.dl': 'Stiahnite si aplikáciu',
     'in.trust': 'Podpísané a notarizované spoločnosťou Apple',
@@ -876,7 +905,7 @@
     'faq.items': '<details><summary>Funguje to bez internetu?</summary><p>Nahrávanie a lokálny prepis áno. Zápis tiež, s lokálnym modelom v OpenCode (napríklad Ollama).</p></details><details><summary>Ako prepnem aplikáciu do slovenčiny?</summary><p>Settings → General → App language → Slovenčina. Potom kliknite na Restart now.</p></details><details><summary>Ako pridám vlastnú šablónu?</summary><p>Skopírujte <code>standard.md</code>, zmeňte <code>id</code>, názov a pokyn. Uložte ju do priečinka šablón z Nastavenia → Zápis.</p></details><details><summary>Prepis je v zlom jazyku.</summary><p>V Nastaveniach → Prepis nastavte jazyk reči ručne a spustite prepis znova.</p></details><details><summary>Model na prepis sa nedá načítať.</summary><p>Sťahovanie sa prerušilo, preto súbory modelu nie sú úplné. V Nastaveniach → Prepis kliknite na <b>Stiahnuť znova</b>. Potom spustite prepis znova.</p></details><details><summary>Čo je v menu ikony v menu bare?</summary><p>Kliknite pravým tlačidlom na ikonu Minutes. Spustíte alebo zastavíte nahrávanie, importujete nahrávku, zastavíte prepis, otvoríte sprievodcu nastavením alebo ukončíte aplikáciu.</p></details><details><summary>Môžem nahrávať iba zvuk?</summary><p>Áno. Na karte Nová session vypnite prepínač Obrazovka. Aplikácia nahrá systémový zvuk a mikrofón bez videa. Súbor je potom oveľa menší. Povolenie nahrávať obrazovku je stále potrebné, lebo macOS dá systémový zvuk iba s ním.</p></details><details><summary>Môžem urobiť zápis z nahrávky inej aplikácie?</summary><p>Áno. Na karte Nová session kliknite na Importovať nahrávku…, alebo pustite súbory na popover. Pôvodné súbory zostanú na svojom mieste. Minutes číta m4a, mp3, wav, mp4, mov a ďalšie bežné formáty. Pre mkv, webm, ogg a opus potrebuje ffmpeg. Aplikácia súbor skopíruje a hneď spustí prepis. Ak importujete viac súborov, aplikácia sa opýta: jedna session, alebo samostatné sessions.</p></details><details><summary>Ako uvoľním miesto na disku?</summary><p>V detaile session kliknite na Uvoľniť. Staré videá môže aplikácia mazať sama (Nastavenia → Nahrávanie).</p></details><details><summary>Aplikácia hlási, že nemá povolenie nahrávať obrazovku.</summary><p>Povoľte Minutes v System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording a aplikáciu reštartujte.</p></details><details><summary>Ako aktualizujem Minutes?</summary><p>Od verzie 1.1.0 Minutes raz denne skontroluje aktualizácie. Modrá bodka vedľa ikony v menu bare oznámi novú verziu. V menu kliknite na Aktualizovať. Môžete tiež kliknúť na Skontrolovať aktualizácie… v Nastaveniach → O aplikácii. Počas nahrávania ani počas úlohy sa aplikácia nereštartuje. Z verzie 1.0.0 si nový <code>.dmg</code> stiahnite raz ručne.</p></details><details><summary>Ako nahlásim problém?</summary><p>V Nastaveniach → O aplikácii kliknite na Nahlásiť problém na GitHube. Hlásenie dostane verziu aplikácie a macOS. Nepripájajte nahrávky, prepisy, zápisy ani snímky obrazovky zo skutočných stretnutí.</p></details>',
     'cl.stamp': 'zápis z tejto stránky',
     'cl.items': '<dt>rozhodnutie</dt><dd>Stretnutia zapisuje Minutes. Dáta zostávajú na vašom lokálnom počítači.</dd><dt>úloha</dt><dd>Nainštalovať Minutes – vy – pred ďalšou poradou.</dd><dt>otvorené</dt><dd>Ktorú šablónu použijete prvú?</dd>',
-    'ft.version': 'open source · verzia 1.4.0',
+    'ft.version': 'open source · verzia 1.5.0',
     'ft.source': 'Zdrojový kód na GitHube',
   };
 
