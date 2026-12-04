@@ -15,8 +15,8 @@ struct RecordingView: View {
                     HStack(spacing: 10) {
                         if !model.recordingCapturesScreen {
                             Label("Audio only", systemImage: "waveform")
-                        } else if let display = model.selectedDisplay {
-                            Label(display.name, systemImage: "display").lineLimit(1)
+                        } else if let name = model.recordingDisplayName {
+                            Label(name, systemImage: "display").lineLimit(1)
                         }
                         if let number = model.activePartNumber, number > 1 {
                             Label("Part \(number)", systemImage: "square.stack")
@@ -29,6 +29,10 @@ struct RecordingView: View {
                 Text(model.elapsedText)
                     .font(.system(size: 28, weight: .medium).monospacedDigit())
                     .contentTransition(.numericText())
+            }
+
+            if model.recordingCapturesScreen, !model.displays.isEmpty {
+                screenSection
             }
 
             VStack(alignment: .leading, spacing: 8) {
@@ -58,6 +62,28 @@ struct RecordingView: View {
             .tint(.red)
             .controlSize(.large)
             .disabled(model.phase != .recording)
+        }
+    }
+
+    /// The screens as tiles. The red tile is the recorded screen. A click on another tile switches to it (ADR-0040).
+    private var screenSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionTitle(text: "Screen")
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                ForEach(model.displays) { display in
+                    let isRecorded = display.id == model.recordingDisplayID
+                    Button {
+                        Task { await model.switchRecordingDisplay(to: display.id) }
+                    } label: {
+                        DisplayTile(display: display, selected: isRecorded, recording: true)
+                            .opacity(model.isSwitchingDisplay && !isRecorded ? 0.5 : 1)
+                    }
+                    .buttonStyle(.plain)
+                    // The recorded tile stays enabled, so it is not dimmed. A click on it does nothing.
+                    .disabled(!isRecorded && (model.phase != .recording || model.isSwitchingDisplay))
+                    .help(isRecorded ? Text("Recording") : Text("Switch screen"))
+                }
+            }
         }
     }
 

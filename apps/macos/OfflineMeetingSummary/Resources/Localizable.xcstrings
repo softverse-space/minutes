@@ -688,6 +688,16 @@
         }
       }
     },
+    "Cannot switch to %@: %@. The recording continues on %@." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedá sa prepnúť na %1$@: %2$@. Nahrávanie pokračuje na %3$@."
+          }
+        }
+      }
+    },
     "Change" : {
       "localizations" : {
         "sk" : {
@@ -3233,6 +3243,16 @@
         }
       }
     },
+    "Switch screen" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepnúť obrazovku"
+          }
+        }
+      }
+    },
     "System audio" : {
       "localizations" : {
         "sk" : {
@@ -3722,6 +3742,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pravidlá pre všetky zápisy a všetky modely: ako vyčistiť prepis, čo je rozhodnutie, ako písať dátumy. Vaše zmeny platia od nasledujúceho zápisu. Nová verzia aplikácie súbor aktualizuje, iba ak ste ho neupravili. Zobraziť prompt v karte Zápis ukáže celý text, ktorý model dostane."
+          }
+        }
+      }
+    },
+    "The screen disconnected. Cannot switch to %@: %@." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obrazovka sa odpojila. Nedá sa prepnúť na %1$@: %2$@."
+          }
+        }
+      }
+    },
+    "The screen disconnected. The recording continues on %@." : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obrazovka sa odpojila. Nahrávanie pokračuje na %@."
           }
         }
       }

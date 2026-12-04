@@ -259,6 +259,10 @@ struct PermissionBanner: View {
 struct DisplayTile: View {
     let display: DisplayInfo
     let selected: Bool
+    /// The tile shows the screen that the running recording captures: red, with a record badge (ADR-0040).
+    var recording = false
+
+    private var tint: Color { recording ? .red : .accentColor }
 
     var body: some View {
         VStack(spacing: 6) {
@@ -275,13 +279,13 @@ struct DisplayTile: View {
             .frame(height: 96)
             .overlay {
                 RoundedRectangle(cornerRadius: Metrics.smallRadius, style: .continuous)
-                    .strokeBorder(selected ? Color.accentColor : Color.clear, lineWidth: 2.5)
+                    .strokeBorder(selected ? tint : Color.clear, lineWidth: 2.5)
             }
             .overlay(alignment: .topTrailing) {
                 if selected {
-                    Image(systemName: "checkmark.circle.fill")
+                    Image(systemName: recording ? "record.circle.fill" : "checkmark.circle.fill")
                         .symbolRenderingMode(.palette)
-                        .foregroundStyle(.white, Color.accentColor)
+                        .foregroundStyle(.white, tint)
                         .font(.title3)
                         .padding(6)
                 }

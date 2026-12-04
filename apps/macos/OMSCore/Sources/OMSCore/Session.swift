@@ -16,6 +16,19 @@ public struct SourceEvent: Codable, Sendable, Hashable {
     }
 }
 
+/// The user switched the recorded screen during a recording (ADR-0040).
+public struct ScreenSwitch: Codable, Sendable, Hashable {
+    /// Seconds from the start of the recording (or of the part).
+    public var at: Double
+    /// Name of the new screen.
+    public var displayName: String
+
+    public init(at: Double, displayName: String) {
+        self.at = at
+        self.displayName = displayName
+    }
+}
+
 public struct AudioTrackInfo: Codable, Sendable, Hashable {
     /// File name relative to the session folder, e.g. `audio/mic.m4a`.
     public var file: String
@@ -63,6 +76,8 @@ public struct SessionPart: Codable, Sendable, Hashable {
     public var audioTracks: [AudioTrackInfo]
     public var sourceEvents: [SourceEvent]
     public var displayName: String?
+    /// Screens that the user switched to during the recording (ADR-0040). `displayName` is the first screen.
+    public var screenSwitches: [ScreenSwitch]
     public var microphoneName: String?
     public var transcription: StepState
     public var transcriptionEngine: String?
@@ -79,14 +94,15 @@ public struct SessionPart: Codable, Sendable, Hashable {
         self.origin = origin
         audioTracks = []
         sourceEvents = []
+        screenSwitches = []
         transcription = .pending
         interrupted = false
     }
 
     enum CodingKeys: String, CodingKey {
         case folder, startedAt, endedAt, timeZone, origin, mergedFrom, video, audioTracks, sourceEvents,
-             displayName, microphoneName, transcription, transcriptionEngine, lastAliveAt, interrupted, endReason,
-             importedFileName
+             displayName, screenSwitches, microphoneName, transcription, transcriptionEngine, lastAliveAt, interrupted,
+             endReason, importedFileName
     }
 
     public init(from decoder: Decoder) throws {
@@ -101,6 +117,7 @@ public struct SessionPart: Codable, Sendable, Hashable {
         audioTracks = try c.decodeIfPresent([AudioTrackInfo].self, forKey: .audioTracks) ?? []
         sourceEvents = try c.decodeIfPresent([SourceEvent].self, forKey: .sourceEvents) ?? []
         displayName = try c.decodeIfPresent(String.self, forKey: .displayName)
+        screenSwitches = try c.decodeIfPresent([ScreenSwitch].self, forKey: .screenSwitches) ?? []
         microphoneName = try c.decodeIfPresent(String.self, forKey: .microphoneName)
         transcription = try c.decodeIfPresent(StepState.self, forKey: .transcription) ?? .pending
         transcriptionEngine = try c.decodeIfPresent(String.self, forKey: .transcriptionEngine)
@@ -125,6 +142,8 @@ public struct SessionMetadata: Codable, Sendable {
     public var endedAt: Date?
     public var timeZone: String
     public var displayName: String?
+    /// Screens that the user switched to during the recording (ADR-0040). `displayName` is the first screen.
+    public var screenSwitches: [ScreenSwitch]
     public var microphoneName: String?
     public var video: String?
     public var audioTracks: [AudioTrackInfo]
@@ -154,6 +173,7 @@ public struct SessionMetadata: Codable, Sendable {
         self.timeZone = timeZone.identifier
         self.audioTracks = []
         self.sourceEvents = []
+        self.screenSwitches = []
         self.transcription = .pending
         self.outputs = []
         self.parts = []
@@ -162,7 +182,7 @@ public struct SessionMetadata: Codable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, startedAt, endedAt, timeZone, displayName, microphoneName, video, audioTracks, sourceEvents,
+        case id, startedAt, endedAt, timeZone, displayName, screenSwitches, microphoneName, video, audioTracks, sourceEvents,
              transcription, transcriptionEngine, transcriptionError, outputs, appVersion, mediaRemovedAt,
              parts, lastAliveAt, interrupted, endReason, source, importedFileName
     }
@@ -175,6 +195,7 @@ public struct SessionMetadata: Codable, Sendable {
         endedAt = try c.decodeIfPresent(Date.self, forKey: .endedAt)
         timeZone = try c.decode(String.self, forKey: .timeZone)
         displayName = try c.decodeIfPresent(String.self, forKey: .displayName)
+        screenSwitches = try c.decodeIfPresent([ScreenSwitch].self, forKey: .screenSwitches) ?? []
         microphoneName = try c.decodeIfPresent(String.self, forKey: .microphoneName)
         video = try c.decodeIfPresent(String.self, forKey: .video)
         audioTracks = try c.decode([AudioTrackInfo].self, forKey: .audioTracks)

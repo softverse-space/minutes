@@ -68,6 +68,12 @@ final class AppModel {
     var systemLevel: Float = 0
     /// The running recording has a video. `false` in the audio-only mode (ADR-0032).
     var recordingCapturesScreen = true
+    /// The screen that the running recording captures now. The user can switch it (ADR-0040).
+    var recordingDisplayID: CGDirectDisplayID?
+    /// Name of `recordingDisplayID`. Kept separately, because the screen can disconnect.
+    var recordingDisplayName: String?
+    /// A switch of the recorded screen runs. The screen menu is disabled.
+    var isSwitchingDisplay = false
     /// Number of the part that records now, in a session with parts (ADR-0029).
     var activePartNumber: Int?
     /// Recorded time of the earlier parts. The timer shows the time of the whole session.
@@ -123,6 +129,7 @@ final class AppModel {
     @ObservationIgnored private var activePart: String?
     @ObservationIgnored private var sessionStoppedForSleep: SessionFolder?
     @ObservationIgnored private var workspaceObservers: [NSObjectProtocol] = []
+    @ObservationIgnored private var screenObserver: NSObjectProtocol?
     @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private var tickCount = 0
     @ObservationIgnored private var iconTicker: Timer?
@@ -162,6 +169,7 @@ final class AppModel {
             Task { @MainActor [weak self] in self?.showFromNotification(url) }
         })
         observeSleep()
+        observeScreens()
         let launchedAt = Date()
         Task { [weak self] in
             let (interrupted, failedMerges) = await Task.detached(priority: .utility) {
@@ -213,6 +221,18 @@ final class AppModel {
         workspaceObservers.append(center.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.handleWake() }
         })
+    }
+
+    /// A monitor connected or disconnected. During a recording, the screen menu gets the new list (ADR-0040).
+    private func observeScreens() {
+        screenObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.phase == .recording, self.recordingCapturesScreen else { return }
+                Task { await self.refreshDisplaysWhileRecording() }
+            }
+        }
     }
 
     // MARK: Derived state
@@ -386,6 +406,9 @@ final class AppModel {
         activePart = part?.folder
         activePartNumber = part?.number
         recordingCapturesScreen = display != nil
+        recordingDisplayID = display?.id
+        recordingDisplayName = display?.name
+        isSwitchingDisplay = false
         microphoneMuted = false
         systemMuted = false
         recordingStartedAt = startedAt
@@ -404,6 +427,8 @@ final class AppModel {
     private func failStart(_ error: Error, session: SessionFolder?, part: String?, continuing: Bool = false) {
         phase = .idle
         recorder = nil
+        recordingDisplayID = nil
+        recordingDisplayName = nil
         startingRecorder = nil
         pendingStreamError = nil
         earlierPartsDuration = 0
@@ -500,6 +525,9 @@ final class AppModel {
         activeSession = nil
         activePart = nil
         activePartNumber = nil
+        recordingDisplayID = nil
+        recordingDisplayName = nil
+        isSwitchingDisplay = false
         earlierPartsDuration = 0
         recordingStartedAt = nil
         phase = .idle
@@ -529,6 +557,68 @@ final class AppModel {
                 }
             }
         }
+    }
+
+    // MARK: Switch the screen (ADR-0040)
+
+    /// Records another screen in the running recording. The audio continues without a gap.
+    /// A failure keeps the old screen and never stops the recording.
+    /// `afterDisconnect`: the app switches by itself, because the recorded screen disconnected.
+    func switchRecordingDisplay(to id: CGDirectDisplayID, afterDisconnect: Bool = false) async {
+        guard phase == .recording, recordingCapturesScreen, !isSwitchingDisplay, id != recordingDisplayID,
+              let recorder else { return }
+        let name = displays.first { $0.id == id }?.name ?? String(localized: "Display \(id)")
+        let previousName = recordingDisplayName ?? ""
+        isSwitchingDisplay = true
+        defer { isSwitchingDisplay = false }
+        do {
+            try await recorder.switchDisplay(to: id)
+        } catch {
+            // The recording stopped or another recording started in the meantime: nothing to report.
+            guard recorder === self.recorder, phase == .recording else { return }
+            errorMessage = afterDisconnect
+                ? String(localized: "The screen disconnected. Cannot switch to \(name): \(error.localizedDescription).")
+                : String(localized: "Cannot switch to \(name): \(error.localizedDescription). The recording continues on \(previousName).")
+            return
+        }
+        guard recorder === self.recorder, phase == .recording else { return }
+        recordingDisplayID = id
+        recordingDisplayName = name
+        selectedDisplayID = id
+        errorMessage = afterDisconnect
+            ? String(localized: "The screen disconnected. The recording continues on \(name).")
+            : nil
+        saveScreenSwitch(to: name)
+    }
+
+    private func saveScreenSwitch(to name: String) {
+        guard let start = recordingStartedAt, let session = activeSession else { return }
+        let change = ScreenSwitch(at: Date().timeIntervalSince(start), displayName: name)
+        let part = activePart
+        _ = try? session.updateMetadata { metadata in
+            if let part, let index = metadata.parts.firstIndex(where: { $0.folder == part }) {
+                metadata.parts[index].screenSwitches.append(change)
+            } else {
+                metadata.screenSwitches.append(change)
+            }
+        }
+    }
+
+    /// Loads the screens with thumbnails for the tiles of the recording view.
+    /// If the recorded screen is gone, the recording continues on the main display.
+    private func refreshDisplaysWhileRecording() async {
+        guard let list = try? await SourceCatalog.displays(withThumbnails: true),
+              phase == .recording, recordingCapturesScreen else { return }
+        // Keep the thumbnails of the New session tab for the screens that stay.
+        let thumbnails = Dictionary(displays.map { ($0.id, $0.thumbnail) }, uniquingKeysWith: { first, _ in first })
+        displays = list.map { info in
+            var info = info
+            info.thumbnail = info.thumbnail ?? thumbnails[info.id] ?? nil
+            return info
+        }
+        guard let current = recordingDisplayID, !list.contains(where: { $0.id == current }),
+              let fallback = list.first(where: { $0.id == CGMainDisplayID() }) ?? list.first else { return }
+        await switchRecordingDisplay(to: fallback.id, afterDisconnect: true)
     }
 
     /// Every 10 seconds while recording: the heartbeat, the audio offsets and `F_FULLFSYNC` (ADR-0030).

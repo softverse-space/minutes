@@ -58,7 +58,7 @@ Decisions: [ADR-0002](../../docs/adr/0002-native-macos-menu-bar-app.md), [ADR-00
 |---|---|
 | Logic without UI (templates, transcript, prompt, session, storage, process runner, session operations) | `apps/macos/OMSCore` – tests `swift test` |
 | UI and state | `apps/macos/OfflineMeetingSummary/App`, `UI` |
-| Recording | `Recording/ScreenRecorder.swift`, `AudioTrackWriter.swift` (both with movie fragments, ADR-0030). Audio-only mode without a video file (ADR-0032) |
+| Recording | `Recording/ScreenRecorder.swift`, `AudioTrackWriter.swift` (both with movie fragments, ADR-0030). Audio-only mode without a video file (ADR-0032). `switchDisplay(to:)` changes the filter of the running stream (ADR-0040) |
 | Transcription | `Transcription/` (WhisperKit, server with the OpenAI API, conversion to 16 kHz WAV) |
 | Summary | `Summary/SummaryService.swift` (`opencode run`) |
 
