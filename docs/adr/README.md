@@ -43,3 +43,4 @@ Each decision is a separate file. [ADR-0001](0001-record-decisions-in-adr.md) gi
 | [0037](0037-setup-guide-at-first-launch.md) | Setup guide at the first launch | Proposed |
 | [0038](0038-video-export-of-a-session.md) | Video export of a session | Proposed |
 | [0039](0039-session-detail-card-order.md) | Order of the cards in the session detail | Proposed |
+| [0040](0040-switch-screen-during-recording.md) | Switch the screen during a recording | Proposed |

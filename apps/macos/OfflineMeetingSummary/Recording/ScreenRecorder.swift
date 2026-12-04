@@ -71,6 +71,11 @@ final class ScreenRecorder: NSObject, SCStreamOutput, SCStreamDelegate, @uncheck
     private var timelineStartPTS: CMTime?
     private var lastVideoPTS: CMTime?
     private var configuration: RecordingConfiguration?
+    /// The display that the stream captures now. It changes with `switchDisplay(to:)` (ADR-0040).
+    private(set) var displayID: CGDirectDisplayID?
+    private var streamConfiguration: SCStreamConfiguration?
+    /// The stream got the settings for another screen size. Set at the first switch only.
+    private var isConfiguredForSwitch = false
 
     /// Called once, on the sample queue or on ScreenCaptureKit's delegate queue, when recording fails.
     var onStreamError: (@Sendable (Error) -> Void)?
@@ -133,6 +138,29 @@ final class ScreenRecorder: NSObject, SCStreamOutput, SCStreamDelegate, @uncheck
         if configuration.captureMicrophone { try stream.addStreamOutput(self, type: .microphone, sampleHandlerQueue: queue) }
         try await stream.startCapture()
         self.stream = stream
+        self.streamConfiguration = streamConfiguration
+        displayID = display.displayID
+    }
+
+    /// Records another display in the running stream (ADR-0040). The writers, the output size and the timeline
+    /// do not change, so the audio continues without a gap. When it throws, the stream keeps the old display.
+    func switchDisplay(to displayID: CGDirectDisplayID) async throws {
+        guard let stream, let streamConfiguration, configuration?.captureVideo == true else { throw RecorderError.displayNotFound }
+        guard displayID != self.displayID else { return }
+        let displays = try await SourceCatalog.shareableDisplays()
+        guard let display = displays.first(where: { $0.displayID == displayID }) else { throw RecorderError.displayNotFound }
+        // The output size stays the size of the first screen. A screen with another aspect ratio
+        // gets black bars and is not stretched. The first screen is recorded as before.
+        // Do not set `backgroundColor`: the property does not retain the color, and the copy in
+        // `updateConfiguration` then crashes. The default background is black.
+        if !isConfiguredForSwitch {
+            streamConfiguration.scalesToFit = true
+            streamConfiguration.preservesAspectRatio = true
+            try await stream.updateConfiguration(streamConfiguration)
+            isConfiguredForSwitch = true
+        }
+        try await stream.updateContentFilter(SCContentFilter(display: display, excludingWindows: []))
+        self.displayID = displayID
     }
 
     /// Stops the capture and closes the files. A video error does not discard the audio:
@@ -140,6 +168,9 @@ final class ScreenRecorder: NSObject, SCStreamOutput, SCStreamDelegate, @uncheck
     func stop() async -> RecordingResult {
         if let stream { try? await stream.stopCapture() }
         stream = nil
+        streamConfiguration = nil
+        isConfiguredForSwitch = false
+        displayID = nil
 
         // One block on the sample queue, so no sample can arrive between the steps.
         let (writer, start, system, microphone) = queue.sync { () -> (AVAssetWriter?, CMTime?, AudioTrackWriter?, AudioTrackWriter?) in

@@ -42,6 +42,19 @@ struct SessionMetadataCompatibilityTests {
         #expect(!metadata.interrupted)
         #expect(metadata.duration == 1800)
         #expect(metadata.hasAudioTracks)
+        #expect(metadata.screenSwitches.isEmpty)
+    }
+
+    @Test func screenSwitchesSurviveTheConversionToParts() throws {
+        let root = try TemporaryDirectory()
+        let session = try makeSession(in: root.url, name: "a", start: 0, length: 60)
+        let switches = [ScreenSwitch(at: 12.5, displayName: "Studio Display")]
+        _ = try session.updateMetadata { $0.screenSwitches = switches }
+
+        let metadata = try session.convertToParts()
+        #expect(metadata.screenSwitches.isEmpty)
+        #expect(metadata.parts.first?.screenSwitches == switches)
+        #expect(try session.loadMetadata().parts.first?.screenSwitches == switches)
     }
 
     @Test func durationWithPartsLeavesOutTheBreaks() {

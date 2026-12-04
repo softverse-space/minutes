@@ -1,8 +1,8 @@
 # App controls
 
-Sources: brief (kept locally), feedback from Henrich (2026-11-13), [continue and merge request](../raw/2026-11-17-continue-and-merge-sessions.md), [app updates](../../docs/specs/app-updates.md), [import request](../raw/2026-11-18-import-recordings.md), UI review (2026-11-22) · Updated: 2026-11-22
+Sources: brief (kept locally), feedback from Henrich (2026-11-13), [continue and merge request](../raw/2026-11-17-continue-and-merge-sessions.md), [app updates](../../docs/specs/app-updates.md), [import request](../raw/2026-11-18-import-recordings.md), UI review (2026-11-22), [switch screen spec](../../docs/specs/switch-screen-during-recording.md) · Updated: 2026-12-03
 
-Decisions: [ADR-0012](../../docs/adr/0012-menu-bar-ui-and-settings.md), [ADR-0014](../../docs/adr/0014-sessions-tab-cleanup-editor.md), [ADR-0029](../../docs/adr/0029-session-parts-continue-and-merge.md), [ADR-0030](../../docs/adr/0030-crash-resilient-recording.md), [ADR-0032](../../docs/adr/0032-audio-only-recording.md), [ADR-0033](../../docs/adr/0033-menu-bar-icon-context-menu.md), [ADR-0034](../../docs/adr/0034-import-existing-recordings.md), [ADR-0035](../../docs/adr/0035-settings-tabs-and-model-data-note.md), [ADR-0036](../../docs/adr/0036-session-detail-result-first-and-shared-styles.md).
+Decisions: [ADR-0012](../../docs/adr/0012-menu-bar-ui-and-settings.md), [ADR-0014](../../docs/adr/0014-sessions-tab-cleanup-editor.md), [ADR-0029](../../docs/adr/0029-session-parts-continue-and-merge.md), [ADR-0030](../../docs/adr/0030-crash-resilient-recording.md), [ADR-0032](../../docs/adr/0032-audio-only-recording.md), [ADR-0033](../../docs/adr/0033-menu-bar-icon-context-menu.md), [ADR-0034](../../docs/adr/0034-import-existing-recordings.md), [ADR-0035](../../docs/adr/0035-settings-tabs-and-model-data-note.md), [ADR-0036](../../docs/adr/0036-session-detail-result-first-and-shared-styles.md), [ADR-0040](../../docs/adr/0040-switch-screen-during-recording.md).
 
 The popover has two tabs: **New session** and **Sessions**. The recent sessions are no longer below the Start button.
 
@@ -38,6 +38,17 @@ The **Screen** section of the New session tab has a switch. When you turn it off
 - The app still needs the Screen Recording permission, because ScreenCaptureKit captures system audio only through it.
 - The session has no `recording.mov`. The summary then has no frame tool.
 - The app keeps the switch for the next sessions. Continue recording also uses it.
+
+## Switch the screen during a recording
+
+The recording view shows all screens as tiles. The recorded screen has a red tile. The app draws nothing on the screens ([ADR-0040](../../docs/adr/0040-switch-screen-during-recording.md), [specification](../../docs/specs/switch-screen-during-recording.md)).
+
+- Click another tile. The recording continues on that screen. The audio continues without a gap.
+- The video keeps the size of the first screen. A screen with another aspect ratio gets black bars.
+- The tiles update when you connect or disconnect a monitor.
+- When the recorded screen disconnects, the app switches to the main display and shows a message.
+- A failed switch shows a message. The recording continues on the old screen.
+- The app keeps the new screen for the next sessions. `session.json` lists the switches in `screenSwitches`.
 
 ## Setup guide (ADR-0037)
 

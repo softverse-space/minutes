@@ -70,6 +70,7 @@ public enum SessionMerge {
             part.audioTracks = sourceMetadata.audioTracks
             part.sourceEvents = sourceMetadata.sourceEvents
             part.displayName = sourceMetadata.displayName
+            part.screenSwitches = sourceMetadata.screenSwitches
             part.microphoneName = sourceMetadata.microphoneName
             let hasTranscript = FileManager.default.fileExists(atPath: source.transcriptURL("json").path)
             part.transcription = hasTranscript && sourceMetadata.transcription == .done ? .done : .pending

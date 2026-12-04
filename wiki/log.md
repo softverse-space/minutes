@@ -324,3 +324,8 @@
 - Changed: the order of the cards in the session detail.
 - Fixed: the session detail shows a running transcription or summary.
 - Version 1.5.0, build 7. Update through Sparkle from 1.4.0.
+
+## [2026-12-03] update | Switch the screen during a recording
+- Source: request from the user: move the recording to a monitor that the user connects during the recording.
+- ADR: new 0040 (proposed). Specification: docs/specs/switch-screen-during-recording.md.
+- Later the same day: implemented. Changed: pages/ui.md (Switch the screen during a recording), pages/architecture.md (`ScreenRecorder.switchDisplay`).

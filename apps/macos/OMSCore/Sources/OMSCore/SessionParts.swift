@@ -61,6 +61,7 @@ public extension SessionFolder {
             part.audioTracks = metadata.audioTracks
             part.sourceEvents = metadata.sourceEvents
             part.displayName = metadata.displayName
+            part.screenSwitches = metadata.screenSwitches
             part.microphoneName = metadata.microphoneName
             part.transcription = hadTranscript && metadata.transcription == .done ? .done : .pending
             part.transcriptionEngine = metadata.transcriptionEngine
@@ -72,6 +73,7 @@ public extension SessionFolder {
             metadata.video = nil
             metadata.audioTracks = []
             metadata.sourceEvents = []
+            metadata.screenSwitches = []
             metadata.lastAliveAt = nil
             metadata.importedFileName = nil
         }
