@@ -2,7 +2,7 @@
 
 What changed for you in each version. Short and for users: no internal details, no links to decisions or code.
 
-## Unreleased
+## 1.6.0 – 2026-12-04
 
 ### New
 - **Switch the screen during a recording:** the recording view shows your screens. The recorded screen is red. Click another screen to record it. The sound continues without a break. When the recorded screen disconnects, the recording continues on the main display.

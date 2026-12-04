@@ -329,3 +329,7 @@
 - Source: request from the user: move the recording to a monitor that the user connects during the recording.
 - ADR: new 0040 (proposed). Specification: docs/specs/switch-screen-during-recording.md.
 - Later the same day: implemented. Changed: pages/ui.md (Switch the screen during a recording), pages/architecture.md (`ScreenRecorder.switchDisplay`).
+
+## [2026-12-04] release | Minutes 1.6.0
+- New: switch the screen during a recording (ADR-0040).
+- Version 1.6.0, build 8. Update through Sparkle from 1.5.0.
