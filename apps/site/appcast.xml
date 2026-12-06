@@ -7,6 +7,21 @@
     <description>Updates of Minutes</description>
     <language>en</language>
     <item>
+      <title>Minutes 1.6.0</title>
+      <pubDate>Fri, 04 Dec 2026 20:37:44 GMT</pubDate>
+      <sparkle:version>8</sparkle:version>
+      <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/softverse-space/minutes/releases/tag/v1.6.0</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[
+<h3>New</h3>
+<ul>
+<li><strong>Switch the screen during a recording:</strong> the recording view shows your screens. The recorded screen is red. Click another screen to record it. The sound continues without a break. When the recorded screen disconnects, the recording continues on the main display.</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://github.com/softverse-space/minutes/releases/download/v1.6.0/Minutes-1.6.0.dmg" length="6862929" type="application/x-apple-diskimage" sparkle:edSignature="Wa2JlmnH/KBHvuNVkIE/RrJWx9mC577rQxBL3ml7FN3UJ9qReiE/DOxZTZljIXm23cKmk700gp8XCbw9/ruYCA=="/>
+    </item>
+    <item>
       <title>Minutes 1.5.0</title>
       <pubDate>Wed, 02 Dec 2026 21:13:35 GMT</pubDate>
       <sparkle:version>7</sparkle:version>
