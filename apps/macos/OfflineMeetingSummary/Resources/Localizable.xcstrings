@@ -3326,12 +3326,12 @@
         }
       }
     },
-    "The Summary card of a session starts with these values. You can change them for each summary. The default model is in the Models tab." : {
+    "The Summary card of a session starts with these values. You can change them for each summary. The list shows only the tools that are on. The default model of each tool is in the Models tab." : {
       "localizations" : {
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karta Zápis v session začína s týmito hodnotami. Pri každom zápise ich môžete zmeniť. Predvolený model je na karte Modely."
+            "value" : "Karta Zápis v session začína s týmito hodnotami. Pri každom zápise ich môžete zmeniť. Zoznam ukazuje len zapnuté nástroje. Predvolený model každého nástroja je na karte Modely."
           }
         }
       }
@@ -4026,6 +4026,16 @@
         }
       }
     },
+    "Tool" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nástroj"
+          }
+        }
+      }
+    },
     "Tool for the summary" : {
       "localizations" : {
         "sk" : {
@@ -4508,6 +4518,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "automaticky"
+          }
+        }
+      }
+    },
+    "default model" : {
+      "localizations" : {
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "predvolený model"
           }
         }
       }

@@ -25,6 +25,20 @@ struct SummaryEngineTests {
         #expect(choice.engine == engine)
     }
 
+    @Test func defaultChoiceUsesThePreferredEngineWhenItIsOn() {
+        let models: (SummaryEngine) -> String = { $0 == .claude ? "opus" : "" }
+        let all = SummaryModelChoice.defaultChoice(preferred: .claude, isEnabled: { _ in true }, defaultModel: models)
+        #expect(all == SummaryModelChoice(engine: .claude, model: "opus"))
+    }
+
+    @Test func defaultChoiceFallsBackToTheFirstEngineThatIsOn() {
+        let onlyCodex: (SummaryEngine) -> Bool = { $0 == .codex }
+        let choice = SummaryModelChoice.defaultChoice(preferred: .claude, isEnabled: onlyCodex, defaultModel: { _ in "" })
+        #expect(choice == SummaryModelChoice(engine: .codex, model: ""))
+        let none = SummaryModelChoice.defaultChoice(preferred: nil, isEnabled: { _ in false }, defaultModel: { _ in "" })
+        #expect(none == .openCodeDefault)
+    }
+
     @Test func onlyOpenCodeCanStayOnTheMac() {
         #expect(SummaryEngine.opencode.isCloudOnly == false)
         #expect(SummaryEngine.claude.cloudVendor == "Anthropic")

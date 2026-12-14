@@ -1277,12 +1277,13 @@ final class AppModel {
         return freed
     }
 
-    /// Default engine and model for a new summary: OpenCode with its default model from Settings.
-    /// When OpenCode is off, the first engine that is on, with its default model.
+    /// Default engine and model for a new summary (ADR-0041): the default tool from Settings when it is on,
+    /// else the first engine that is on. The model is the engine's default model from Settings.
     static var defaultModelChoice: SummaryModelChoice {
         let settings = AppSettings.current
-        let engine = SummaryEngine.allCases.first(where: settings.isEnabled) ?? .opencode
-        return SummaryModelChoice(engine: engine, model: settings.defaultModel(for: engine))
+        return SummaryModelChoice.defaultChoice(preferred: settings.defaultEngine,
+                                                isEnabled: settings.isEnabled,
+                                                defaultModel: settings.defaultModel)
     }
 
     var formModel: SummaryModelChoice { SummaryModelChoice(id: formModelID) ?? Self.defaultModelChoice }

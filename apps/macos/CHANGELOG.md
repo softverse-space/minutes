@@ -2,6 +2,11 @@
 
 What changed for you in each version. Short and for users: no internal details, no links to decisions or code.
 
+## Unreleased
+
+### New
+- **Default tool for summaries:** select the tool that new summaries start with, for example Claude instead of OpenCode. Settings → Summary → Defaults → Tool. The list shows only the tools that are on.
+
 ## 1.6.0 – 2026-12-04
 
 ### New

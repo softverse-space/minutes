@@ -333,3 +333,8 @@
 ## [2026-12-04] release | Minutes 1.6.0
 - New: switch the screen during a recording (ADR-0040).
 - Version 1.6.0, build 8. Update through Sparkle from 1.5.0.
+
+## [2026-12-14] update | Default tool for summaries
+- Source: request from the user: select the tool that new summaries start with.
+- ADR: new 0041 (proposed). Implemented.
+- Changed: pages/ui.md (Summary and Models tabs).

@@ -36,6 +36,8 @@ enum SettingsKey {
     static let codexEnabled = "codexEnabled"
     static let codexPath = "codexPath"
     static let codexModel = "codexModel"
+    /// Engine that new summaries start with, when it is on (ADR-0041). Empty means the first engine that is on.
+    static let defaultEngine = "defaultSummaryEngine"
 
     /// Opt-in switch of a cloud-only engine. OpenCode has none, it is always on.
     static func enabled(for engine: SummaryEngine) -> String { "\(engine.rawValue)Enabled" }
@@ -136,6 +138,8 @@ struct AppSettings {
     var codexPath: String
     var codexModel: String
     var claudeModel: String
+    /// Engine that new summaries start with, when it is on. `nil` means the first engine that is on.
+    var defaultEngine: SummaryEngine?
 
     /// Default model of an engine from Settings. Empty means the engine's own default.
     func defaultModel(for engine: SummaryEngine) -> String {
@@ -230,7 +234,8 @@ struct AppSettings {
             codexEnabled: d.bool(forKey: SettingsKey.codexEnabled),
             codexPath: d.string(forKey: SettingsKey.codexPath) ?? "",
             codexModel: d.string(forKey: SettingsKey.codexModel) ?? "",
-            claudeModel: d.string(forKey: SettingsKey.model(for: .claude)) ?? ""
+            claudeModel: d.string(forKey: SettingsKey.model(for: .claude)) ?? "",
+            defaultEngine: SummaryEngine(rawValue: d.string(forKey: SettingsKey.defaultEngine) ?? "")
         )
     }
 }
