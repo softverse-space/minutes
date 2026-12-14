@@ -71,6 +71,17 @@ public struct SummaryModelChoice: Hashable, Sendable {
 
     public static let openCodeDefault = SummaryModelChoice(engine: .opencode, model: "")
 
+    /// Engine and model for a new summary (ADR-0041): the preferred engine when it is on,
+    /// else the first engine that is on, else OpenCode. The model is the engine's default from Settings.
+    public static func defaultChoice(preferred: SummaryEngine?,
+                                     isEnabled: (SummaryEngine) -> Bool,
+                                     defaultModel: (SummaryEngine) -> String) -> SummaryModelChoice {
+        let engine = preferred.flatMap { isEnabled($0) ? $0 : nil }
+            ?? SummaryEngine.allCases.first(where: isEnabled)
+            ?? .opencode
+        return SummaryModelChoice(engine: engine, model: defaultModel(engine))
+    }
+
     public var id: String { "\(engine.rawValue):\(model)" }
 
     /// Parses `id`. Splits at the first colon only, because model names can contain colons.
